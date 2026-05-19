@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sexo La Película - Descarga Oficial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. FONDO OSCURO Y MODERNO */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f1016 0%, #1a1c29 100%);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 2. EFECTO CRISTAL (Glassmorphism) Y FLOTACIÓN */
+        .tarjeta-pelicula {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            animation: flotar 6s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 3. TÍTULO ILUMINADO */
+        h1 {
+            margin-top: 0;
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            background: linear-gradient(to right, #ffffff, #8a93e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 0px 20px rgba(138, 147, 229, 0.3);
+            margin-bottom: 25px;
+        }
+
+        /* 4. LA IMAGEN CON BRILLO */
+        .poster {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 10px 40px -10px rgba(138, 147, 229, 0.7);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 35px;
+        }
+
+        .poster:hover {
+            transform: scale(1.04);
+        }
+
+        /* 5. ANIMACIONES DEL BOTÓN (Todo integrado) */
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .label {
+            background-color: #ffffff;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+            width: 170px;
+            height: 55px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(138, 147, 229, 0.4);
+        }
+        .input {
+            display: none;
+        }
+        .title {
+            color: #1a1c29;
+            font-weight: 700;
+            font-size: 16px;
+            position: absolute;
+            left: 65px;
+            transition: all 0.3s ease;
+            margin: 0;
+            pointer-events: none;
+        }
+        .title:nth-child(4) {
+            transform: translateY(40px);
+            opacity: 0;
+        }
+        .circle {
+            background-color: #8a93e5;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 8px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .icon {
+            color: white;
+            width: 22px;
+            height: 22px;
+            transition: all 0.3s;
+        }
+        .square {
+            background-color: white;
+            border-radius: 4px;
+            height: 14px;
+            width: 14px;
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s;
+        }
+        
+        /* Efecto al marcar el Checkbox (Hacer Clic) */
+        .input:checked ~ .circle {
+            left: calc(100% - 48px);
+            background-color: #00d26a; /* Verde eléctrico */
+        }
+        .input:checked ~ .circle .icon {
+            opacity: 0;
+            transform: scale(0.5) rotate(90deg);
+        }
+        .input:checked ~ .circle .square {
+            opacity: 1;
+            transform: scale(1) rotate(90deg);
+        }
+        .input:checked ~ .title:nth-child(3) {
+            transform: translateY(-40px);
+            opacity: 0;
+        }
+        .input:checked ~ .title:nth-child(4) {
+            transform: translateY(0);
+            opacity: 1;
+            left: 35px;
+            color: #00d26a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-pelicula">
+        
+        <h1>sexo la pelicula</h1>
+        
+        <img class="poster" src="https://images.uncyclomedia.co/inciclopedia/es/5/5e/Sexo_Película.jpg" alt="Portada de la película">
+
+        <div class="container">
+            <label class="label">
+                <input type="checkbox" class="input" />
+                <span class="circle">
+                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19V5m0 14-4-4m4 4 4-4"></path>
+                    </svg>
+                    <div class="square"></div>
+                </span>
+                <p class="title">Download</p>
+                <p class="title">Open</p>
+            </label>
+        </div>
+
+    </div>
+
+</body>
+</html>
